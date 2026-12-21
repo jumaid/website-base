@@ -1,0 +1,152 @@
+/*
+ * Public storefront stylesheet, loaded only by resources/views/website.blade.php. It is independent of the admin
+ * stylesheet (resources/css/app.css): its own theme tokens and component styles, and Tailwind scans only the files
+ * the storefront renders. The storefront has no dark mode, so the `dark:` variants inside the shared ui primitives
+ * never apply here.
+ */
+@import 'tailwindcss' source(none);
+
+@import 'tw-animate-css';
+
+@source '../views/website.blade.php';
+@source '../js/pages/website';
+@source '../js/components/website';
+@source '../js/components/ui';
+@source '../js/components/InputError.vue';
+@source '../js/layouts/WebsiteLayout.vue';
+@source '../js/lib/storefront.ts';
+
+@custom-variant dark (&:where(.storefront-dark, .storefront-dark *));
+
+@theme inline {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+}
+
+:root {
+    color-scheme: light;
+
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.87 0 0);
+    --radius: 0.625rem;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        @apply bg-background;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Sanitised rich text in website page and article bodies. */
+@layer components {
+    .rich-text {
+        @apply leading-7;
+    }
+
+    .rich-text > * + * {
+        @apply mt-3;
+    }
+
+    .rich-text h2 {
+        @apply mt-6 text-xl font-semibold tracking-tight;
+    }
+
+    .rich-text h3 {
+        @apply mt-5 text-lg font-semibold;
+    }
+
+    .rich-text h4 {
+        @apply mt-4 font-semibold;
+    }
+
+    .rich-text ul {
+        @apply list-disc ps-6;
+    }
+
+    .rich-text ol {
+        @apply list-decimal ps-6;
+    }
+
+    .rich-text li > p {
+        @apply m-0;
+    }
+
+    .rich-text a {
+        @apply text-primary underline underline-offset-2;
+    }
+
+    .rich-text blockquote {
+        @apply border-s-2 ps-4 text-muted-foreground italic;
+    }
+
+    .rich-text hr {
+        @apply my-6;
+    }
+
+    .rich-text code {
+        @apply rounded bg-muted px-1 py-0.5 text-[0.9em];
+    }
+
+    .rich-text pre {
+        @apply overflow-x-auto rounded-md bg-muted p-3;
+    }
+}

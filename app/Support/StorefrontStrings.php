@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Fixed storefront UI strings, translated with Laravel's JSON translations (`lang/{locale}.json`) for the visitor's
+ * locale. Shared with every storefront page as `storefront.strings`; use `useStorefront().t(key)` in Vue.
+ */
+class StorefrontStrings
+{
+    /**
+     * @return array<string, string>
+     */
+    public static function all(): array
+    {
+        $strings = [
+            'blog' => 'Journal',
+            'menu' => 'Menu',
+            'language' => 'Language',
+            'currency' => 'Currency',
+            'search' => 'Search',
+            'search_articles' => 'Search articles',
+            'filters' => 'Filters',
+            'categories' => 'Categories',
+            'results' => ':count results',
+            'price_unavailable' => 'Price on request',
+            'remove' => 'Remove',
+            'total' => 'Total',
+            'full_name' => 'Full name',
+            'email' => 'Email',
+            'country' => 'Country',
+            'city' => 'City',
+            'address_line_1' => 'Address',
+            'address_line_2' => 'Apartment, floor, etc. (optional)',
+            'postal_code' => 'Postal code (optional)',
+            'marketing_consent' => 'Send me news and offers by email. You can unsubscribe at any time.',
+            'password' => 'Password',
+            'confirm_password' => 'Confirm password',
+            'have_account' => 'Already have an account?',
+            'sign_in' => 'Sign in',
+            'copy' => 'Copy',
+            'copied' => 'Copied',
+            'upload' => 'Upload',
+            'uploading' => 'Uploading…',
+            'newsletter_email' => 'Your email',
+            'newsletter_name' => 'Your name',
+            'newsletter_subscribe' => 'Subscribe',
+            'newsletter_thanks' => 'Thanks for subscribing!',
+            'newsletter_privacy' => 'We send news and offers now and then. You can unsubscribe at any time.',
+            'unsubscribe_title' => 'Unsubscribe',
+            'unsubscribe_intro' => 'Stop sending news and offers to :email?',
+            'unsubscribe_confirm' => 'Unsubscribe',
+            'unsubscribed' => ':email is unsubscribed. You will not receive news and offers from us.',
+            'account' => 'Account',
+            'my_account' => 'My account',
+            'sign_out' => 'Sign out',
+            'register' => 'Create account',
+            'create_your_account' => 'Create your account',
+            'welcome_back' => 'Welcome back',
+            'forgot_password' => 'Forgot password?',
+            'reset_password' => 'Reset password',
+            'reset_password_intro' => 'Enter your email and we will send you a link to choose a new password.',
+            'send_reset_link' => 'Email reset link',
+            'back_to_sign_in' => 'Back to sign in',
+            'choose_new_password' => 'Choose a new password',
+            'remember_me' => 'Remember me',
+            'no_account' => 'New here?',
+            'signed_in_as' => 'Signed in as :name',
+            'description' => 'Description',
+            'related_articles' => 'Related articles',
+            'view_all' => 'View all',
+            'previous' => 'Previous',
+            'next' => 'Next',
+            'page_of' => 'Page :page of :total',
+            'all_articles' => 'All articles',
+            'all_types' => 'All types',
+            'tags' => 'Tags',
+            'no_articles' => 'No articles yet.',
+            'featured' => 'Featured',
+            'published_on' => 'Published :date',
+            'contact' => 'Contact',
+            'follow_us' => 'Follow us',
+            'preview_banner' => 'Preview — not visible to visitors',
+            'notifications' => 'Notifications',
+            'notification_settings_intro' => 'Choose how we keep you posted.',
+            'notification_type' => 'Notification',
+            'channel_push' => 'Push',
+            'channel_email' => 'Email',
+            'always_sent' => 'Always sent',
+            'save' => 'Save',
+            'saving' => 'Saving…',
+            'this_device' => 'This device',
+            'push_enable' => 'Turn on push notifications',
+            'push_disable' => 'Turn off',
+            'push_on' => 'Push notifications are on for this device.',
+            'push_off' => 'Push notifications are off for this device.',
+            'push_denied' => 'Notifications are blocked for this site. Allow them in your browser settings, then reload.',
+            'push_needs_install' => 'On iPhone and iPad, add this site to your Home Screen first (Share → Add to Home Screen), then open it from there to turn on notifications.',
+            'push_unsupported' => 'This browser does not support push notifications.',
+            'install_app' => 'Install app',
+            'install_ios_hint' => 'To install, tap Share → Add to Home Screen.',
+            'sending' => 'Sending…',
+            'file' => 'File',
+            'date' => 'Date',
+            'status' => 'Status',
+            'ntf_customer_promotions' => 'Offers and news',
+            'ntf_customer_promotions_desc' => 'Offers and promotions. Turn both off to opt out of marketing.',
+        ];
+
+        return array_map(fn (string $value): string => __($value), $strings);
+    }
+}
